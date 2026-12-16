@@ -363,7 +363,7 @@ wheels = [
 
 [[package]]
 name = "graphiti-core"
-version = "0.12.0rc5"
+version = "0.12.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "diskcache" },
@@ -375,9 +375,9 @@ dependencies = [
     { name = "python-dotenv" },
     { name = "tenacity" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/27/7a/119ecda27c8c7eefcc40bca32c08e3c750e4f35ad65a220b6ace24d53aa9/graphiti_core-0.12.0rc5.tar.gz", hash = "sha256:6cbb36c9faf22c89bd31e5c0128dd7960dca3ca622827e08f68f66f358ea2fce", size = 73441, upload-time = "2025-06-06T16:31:16.945Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f0/e1/dde27c5ca07363e7284fd48575054b6ed6641757b381162b231f8d652c82/graphiti_core-0.12.4.tar.gz", hash = "sha256:d047f2c524a42ea2ba6a569023c229bfcef36e7ba410cb616ef5f44fd724fd50", size = 78096, upload-time = "2025-06-18T22:21:38.396Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/27/71/6d6bdb3c18c1338bb628f3ecbe575c1a2019b218f236a5f090df3541d877/graphiti_core-0.12.0rc5-py3-none-any.whl", hash = "sha256:6c08b58de38af0d892724e0cadd0e0f7c5a5efb414c876328af9c66a515702ba", size = 112740, upload-time = "2025-06-06T16:31:14.865Z" },
+    { url = "https://files.pythonhosted.org/packages/27/f0/b01c880688a47c2ef91da789b195343f947c416b7377baf1c97aa29e00d0/graphiti_core-0.12.4-py3-none-any.whl", hash = "sha256:de18d4f657a48832d181f2b6cbc1ecd08cb4cd932b1abc21ad18d8362cd439e3", size = 122898, upload-time = "2025-06-18T22:21:36.774Z" },
 ]
 
 [[package]]
@@ -572,14 +572,17 @@ dependencies = [
     { name = "graphiti-core" },
     { name = "mcp" },
     { name = "openai" },
+    { name = "typing-extensions", version = "4.13.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.14'" },
+    { name = "typing-extensions", version = "4.16.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.14'" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "azure-identity", specifier = ">=1.21.0" },
-    { name = "graphiti-core", specifier = ">=0.11.6" },
+    { name = "graphiti-core", specifier = ">=0.12.1,<0.13" },
     { name = "mcp", specifier = ">=1.30.0" },
     { name = "openai", specifier = ">=1.68.2" },
+    { name = "typing-extensions", specifier = ">=4.13.2" },
 ]
 
 [[package]]
