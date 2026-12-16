@@ -20,6 +20,7 @@ from pydantic import BaseModel, Field
 from typing_extensions import TypedDict
 
 from graphiti_core import Graphiti
+from graphiti_core.driver.neo4j_driver import Neo4jDriver
 from graphiti_core.edges import EntityEdge
 from graphiti_core.embedder.azure_openai import AzureOpenAIEmbedderClient
 from graphiti_core.embedder.client import EmbedderClient
@@ -1125,11 +1126,9 @@ async def get_status() -> StatusResponse:
         # We've already checked that graphiti_client is not None above
         assert graphiti_client is not None
 
-        # Use cast to help the type checker understand that graphiti_client is not None
-        client = cast(Graphiti, graphiti_client)
-
-        # Test Neo4j connection
-        await client.driver.verify_connectivity()
+        # Graphiti's health_check prints failures to stdout, which carries the MCP protocol.
+        driver = cast(Neo4jDriver, graphiti_client.driver)
+        await driver.client.verify_connectivity()
         return {'status': 'ok', 'message': 'Graphiti MCP server is running and connected to Neo4j'}
     except Exception as e:
         error_msg = str(e)
